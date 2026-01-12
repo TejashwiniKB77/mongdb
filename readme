@@ -1,0 +1,99 @@
+ Informatics National PU College, Yelahanka
+
+1. Introduction
+This project involves the design and creation of a MongoDB database for Informatics National PU College, Yelahanka.  
+The database is developed to manage student admissions, career guidance and counseling, and academic events along with institutional notices.
+
+The database is created using MongoDB Compass Shell (mongosh) with proper schema validation to ensure data consistency and integrity.
+
+ 2. Purpose of the Database
+The purpose of this database is to:
+- Store and manage student admission details efficiently
+- Handle student career guidance and counseling requests
+- Manage academic events and event registrations
+- Publish and maintain college notices in a structured manner
+
+This system helps the college in organizing and maintaining student-related data digitally.
+
+---
+
+3. Why MongoDB is Used
+MongoDB is used because:
+- It is a NoSQL, document-oriented database
+- It stores data in flexible JSON-like documents
+- It allows easy schema design and future modifications
+- It provides better scalability for growing student data
+- It is suitable for modern web-based college management systems
+
+---
+
+ 4. Database Overview
+ `college_db`
+ Informatics National PU College, Yelahanka
+
+The database is logically divided into three main modules:
+1. Student Admission Information Portal
+2. Student Career Guidance and Counseling Portal
+3. Academic Events and Notice Board
+
+---
+
+5. Collection Details
+
+ Student Admission Information Portal
+students
+  Stores student personal details such as name, email, mobile number, date of birth, and account status.
+
+courses
+  Stores information related to courses offered by the college including course name, duration, and fees.
+
+admissions
+  Maintains admission records of students along with application status.
+
+admission_enquiries**  
+  Stores enquiries submitted by students regarding admission.
+
+---
+
+Student Career Guidance and Counseling Portal
+career_domains  
+  Stores various career domains available for guidance.
+
+counselors
+  Stores counselor details including specialization and experience.
+
+career_requests  
+  Tracks student requests for career guidance and counseling.
+
+
+ Academic Events and Notice Board
+events  
+  Stores academic event details such as event name, date, and location.
+
+event_registrations
+  Stores student registrations for academic events.
+
+notices 
+  Stores official notices published by the institution.
+
+
+ 6. Schema Validation
+Schema validation is implemented in all collections to ensure data accuracy and consistency.
+- Mandatory fields are enforced using the `required` option
+- Enumerated fields restrict values using `enum`
+- Numeric fields use minimum constraints where required
+- BSON data types are used to enforce correct data formats
+- Date fields use `bsonType: "date"` to store date values properly
+
+Schema validation prevents invalid or incomplete data from being inserted into the database.
+
+
+7. Tools Used
+- MongoDB Compass
+- MongoDB Compass Shell (mongosh)
+
+
+
+ 8. Conclusion
+This MongoDB database provides a structured and efficient way to manage college-level information for Informatics National PU College, Yelahanka.  
+It serves as a foundational database design that can be extended into a complete college information system.

@@ -1,0 +1,176 @@
+1 use college_db
+
+2 db.createCollection("students", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["studentId", "name", "email", "mobile", "dateOfBirth", "createdAt"],
+      properties: {
+        studentId: { bsonType: "number" },
+        name: { bsonType: "string" },
+        email: {
+          bsonType: "string",
+          pattern: "^.+@.+\\..+$"
+        },
+        mobile: {
+          bsonType: "string",
+          minLength: 10,
+          maxLength: 10
+        },
+        dateOfBirth: { bsonType: "date" },
+        isActive: { bsonType: "bool" },
+        createdAt: { bsonType: "date" }
+      }
+    }
+  }
+})
+
+3 db.createCollection("courses", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["courseId", "courseName", "duration", "fee", "isAvailable"],
+      properties: {
+        courseId: { bsonType: "string" },
+        courseName: { bsonType: "string" },
+        duration: { bsonType: "string" },
+        fee: { bsonType: "number", minimum: 1 },
+        isAvailable: { bsonType: "bool" }
+      }
+    }
+  }
+})
+
+4 db.createCollection("admissions", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["applicationId", "studentId", "courseId", "status", "appliedDate"],
+      properties: {
+        applicationId: { bsonType: "number" },
+        studentId: { bsonType: "number" },
+        courseId: { bsonType: "string" },
+        status: {
+          enum: ["pending", "approved", "rejected"]
+        },
+        appliedDate: { bsonType: "date" }
+      }
+    }
+  }
+})
+5 db.createCollection("admission_enquiries", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["enquiryId", "studentName", "email", "message", "createdAt"],
+      properties: {
+        enquiryId: { bsonType: "number" },
+        studentName: { bsonType: "string" },
+        email: { bsonType: "string" },
+        message: { bsonType: "string" },
+        createdAt: { bsonType: "date" }
+      }
+    }
+  }
+})
+ 
+6 db.createCollection("career_domains", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["domainId", "domainName", "isActive"],
+      properties: {
+        domainId: { bsonType: "string" },
+        domainName: { bsonType: "string" },
+        description: { bsonType: "string" },
+        isActive: { bsonType: "bool" }
+      }
+    }
+  }
+})
+
+7 db.createCollection("counselors", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["counselorId", "name", "email", "specialization", "experienceYears"],
+      properties: {
+        counselorId: { bsonType: "number" },
+        name: { bsonType: "string" },
+        email: { bsonType: "string" },
+        specialization: { bsonType: "string" },
+        experienceYears: { bsonType: "number", minimum: 1 }
+      }
+    }
+  }
+})
+7 db.createCollection("career_requests", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["requestId", "studentId", "domainId", "status", "requestedAt"],
+      properties: {
+        requestId: { bsonType: "number" },
+        studentId: { bsonType: "number" },
+        domainId: { bsonType: "string" },
+        skills: {
+          bsonType: "array",
+          items: { bsonType: "string" }
+        },
+        status: {
+          enum: ["requested", "in_progress", "completed"]
+        },
+        requestedAt: { bsonType: "date" }
+      }
+    }
+  }
+})
+ 8 db.createCollection("events", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["eventId", "eventName", "eventDate", "location", "status"],
+      properties: {
+        eventId: { bsonType: "string" },
+        eventName: { bsonType: "string" },
+        eventDate: { bsonType: "date" },
+        location: { bsonType: "string" },
+        status: {
+          enum: ["upcoming", "completed", "cancelled"]
+        }
+      }
+    }
+  }
+})
+
+9  db.createCollection("event_registrations", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["registrationId", "eventId", "studentId", "registeredAt"],
+      properties: {
+        registrationId: { bsonType: "number" },
+        eventId: { bsonType: "string" },
+        studentId: { bsonType: "number" },
+        registeredAt: { bsonType: "date" }
+      }
+    }
+  }
+})
+
+10 db.createCollection("notices", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["noticeId", "title", "content", "publishedDate", "isActive"],
+      properties: {
+        noticeId: { bsonType: "number" },
+        title: { bsonType: "string" },
+        content: { bsonType: "string" },
+        publishedDate: { bsonType: "date" },
+        isActive: { bsonType: "bool" }
+      }
+    }
+  }
+})
+
